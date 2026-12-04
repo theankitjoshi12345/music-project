@@ -68,8 +68,24 @@ DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1,192.168.1.203 \
 docker compose up --build -d --wait
 ```
 
-Replace the example IP and open `http://<private-ip>:8080/`. This is not the
-public HTTPS deployment.
+Replace `192.168.1.203` in the command with the Docker host’s current LAN IP.
+Then run this check from another device on the same network, using the same IP:
+
+```bash
+curl -i --connect-timeout 5 http://192.168.1.203:8080/api/health/
+```
+
+An HTTP 200 confirms that the device can reach the app. Open
+`http://192.168.1.203:8080/` in the browser. If localhost works but the LAN URL
+returns HTTP 400, check whether Django rejected the LAN IP:
+
+```bash
+docker compose logs --tail=100 backend
+```
+
+If the logs show `DisallowedHost`, run the startup command again with the current
+LAN IP in `DJANGO_ALLOWED_HOSTS`. Use the bare IP there, with no scheme or port.
+After a network change, check whether the host has a new IP.
 
 ## Native local development
 
