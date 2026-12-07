@@ -7,9 +7,9 @@ services:
       target: backend
     environment:
       DJANGO_DEBUG: "false"
-      # Local users create accounts; production uses Google authentication.
       DJANGO_AUTH_MODE: "local"
       DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:-localhost,127.0.0.1,[::1]}
+      DJANGO_CSRF_TRUSTED_ORIGINS: ${DJANGO_CSRF_TRUSTED_ORIGINS:-http://localhost:8080,http://127.0.0.1:8080}
       DJANGO_DATA_DIR: /data
       DJANGO_SECRET_KEY_FILE: /data/django-secret-key
       AUDIVERIS_COMMAND: /opt/audiveris/bin/Audiveris
