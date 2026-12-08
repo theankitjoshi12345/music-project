@@ -53,8 +53,6 @@ run the application locally from `main`, and point to unit and Cypress results.
 ## Project handoff
 
 The practical evidence and reviewer steps for Score Companion are in
-[Reviewer_Run_Guide.md](Reviewer_Run_Guide.md). The team-lead Moodle note and
-each member's contribution draft are separate files in this folder so they can
-be reviewed before posting. Drafts for Ankit, Logan, Matthew, and Jonathan are
-provided; each person must confirm and edit their own statement before
-submitting it.
+[Reviewer_Run_Guide.md](Reviewer_Run_Guide.md). The finalized team note and
+individual contribution statements are in [P14_Final_Submission.txt](P14_Final_Submission.txt)
+and the corresponding Markdown files in this folder.

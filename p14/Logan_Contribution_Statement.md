@@ -1,4 +1,4 @@
-# Logan Broussard — P14 contribution statement draft
+# Logan Broussard — P14 contribution statement
 
 > For the final milestone, I contributed to the Score Companion integrated
 > workflow by completing the library-to-viewer handoff. This work connected
@@ -9,7 +9,3 @@
 
 **Evidence:** GitLab Work Item 31, closed November 2, 2026, and the integrated
 workflow documented in [P11 team contributions](../p11/team-contributions.md).
-
-**Review before submitting.** Logan must edit this draft to match his actual
-work, add any P14-specific files, commits, tests, or review he performed, and
-remove claims he cannot support. This draft is not submitted automatically.
