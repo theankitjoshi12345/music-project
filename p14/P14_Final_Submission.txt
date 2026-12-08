@@ -4,7 +4,7 @@ Due: Thursday, December 10, 2026 at 11:55 PM
 
 SUBMISSION INSTRUCTIONS
 
-Team lead Ankit Joshi submits Part 1 in the Moodle activity named “P#14 - Final Work and Demo.”
+Team lead Matthew Pisani submits Part 1 in the Moodle activity named “P#14 - Final Work and Demo.”
 
 Each team member submits their own assigned part (Parts 2–5) as their individual contribution statement in Moodle. The names and assignments are listed below.
 
@@ -16,7 +16,7 @@ The deployed application is:
 https://music-companion-513717.web.app
 
 PART 1 — TEAM SUBMISSION
-Submitted by: Ankit Joshi, Team Lead
+Submitted by: Matthew Pisani, Team Lead
 
 Team 08’s P14 final work is complete. The final Score Companion code is on the main branch of our GitLab repository at https://gitlab.com/ull-gitlab/453/fa26/fa26-team-08/music-project and the deployed app is available at https://music-companion-513717.web.app. The repository README explains how to run the system locally, and the P14 reviewer guide maps the implementation and tests to the rubric. Each team member is submitting their individual contribution statement.
 
