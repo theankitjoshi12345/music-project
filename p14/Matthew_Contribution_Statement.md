@@ -8,4 +8,4 @@
 > access-control review.
 
 **Evidence:** GitLab Work Item 32, closed November 2, 2026, and the integrated
-workflow documented in [P11 team contributions](../p11/team-contributions.md).
+workflow documented in [P11 team contributions](https://gitlab.com/ull-gitlab/453/fa26/fa26-team-08/music-project/-/blob/main/p11/team-contributions.md).

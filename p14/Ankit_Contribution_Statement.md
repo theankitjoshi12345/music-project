@@ -9,6 +9,6 @@
 > I verified the local backend and frontend test suites, build, and browser
 > checks, and documented how to run and review the system.
 
-**Evidence:** [P11 team contributions](../p11/team-contributions.md), [P13
-rubric evidence](../p13/Rubric_Compliance_and_Evidence.md), P14 commit
-`3bffe53`, and GitLab pipeline `3171312879`.
+**Evidence:** [P11 team contributions](https://gitlab.com/ull-gitlab/453/fa26/fa26-team-08/music-project/-/blob/main/p11/team-contributions.md),
+[P13 rubric evidence](https://gitlab.com/ull-gitlab/453/fa26/fa26-team-08/music-project/-/blob/main/p13/Rubric_Compliance_and_Evidence.md),
+P14 commit `3bffe53`, and GitLab pipeline `3171312879`.

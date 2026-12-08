@@ -36,8 +36,9 @@ docker compose up --build -d --wait
 Open http://localhost:8080, create a local account, and repeat the workflow.
 Use a second account in a private window to check that its library is empty.
 `docker compose down` stops the services and preserves the local library. A
-native Python/Node route and all test commands are in [README.md](../README.md)
-and [TESTING.md](../TESTING.md).
+native Python/Node route and all test commands are in the repository
+[README.md](https://gitlab.com/ull-gitlab/453/fa26/fa26-team-08/music-project/-/blob/main/README.md)
+and [TESTING.md](https://gitlab.com/ull-gitlab/453/fa26/fa26-team-08/music-project/-/blob/main/TESTING.md).
 
 ## Rubric evidence
 
