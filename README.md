@@ -79,9 +79,11 @@ filesystem media are the defaults.
 ```bash
 python3.12 -m venv backend/.venv
 backend/.venv/bin/pip install -r backend/requirements.txt
+export DJANGO_SECRET_KEY="$(python3 -c 'import secrets; print(secrets.token_urlsafe(64))')"
+export DJANGO_AUTH_MODE=local
+export DJANGO_CSRF_TRUSTED_ORIGINS=http://localhost:5173
 backend/.venv/bin/python backend/manage.py migrate
-DJANGO_SECRET_KEY="$(python3 -c 'import secrets; print(secrets.token_urlsafe(64))')" \\
-  DJANGO_AUTH_MODE=local backend/.venv/bin/python backend/manage.py runserver
+backend/.venv/bin/python backend/manage.py runserver
 ```
 
 In another terminal:
@@ -173,7 +175,8 @@ refuses to run without `DATASTORE_EMULATOR_HOST`.
 
 ## Testing
 
-P12 adds repeatable backend, frontend, coverage, and browser-regression checks.
+P12 and P14 add repeatable backend, frontend, coverage, Playwright, and Cypress
+browser-regression checks.
 Run the full local testing workflow in [TESTING.md](TESTING.md); recorded,
 reproducible results and scope are in [TEST-RESULTS.md](TEST-RESULTS.md).
 
@@ -192,6 +195,17 @@ For the browser golden path, first use the isolated Django/Vite server setup in
 cd frontend
 E2E_ORIGIN=http://127.0.0.1:5173 npm run test:e2e:golden
 ```
+
+For the P14 Cypress suite, use the isolated local-account server setup in
+[TESTING.md](TESTING.md#p14-cypress-browser-tests), then run:
+
+```bash
+cd frontend
+CYPRESS_BASE_URL=http://127.0.0.1:5173 env -u ELECTRON_RUN_AS_NODE npm run test:cypress
+```
+
+The `cypress-e2e` CI job checks upload-to-practice completion, two-account
+isolation, and malformed-upload handling before protected-main deployment.
 
 The browser golden path uses an isolated demo database and verifies upload,
 measure selection, practice save/review, return navigation, and cleanup. CI

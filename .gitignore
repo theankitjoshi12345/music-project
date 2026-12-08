@@ -9,6 +9,12 @@ backend/media/
 # JavaScript
 frontend/node_modules/
 frontend/dist/
+frontend/cypress/screenshots/
+frontend/cypress/videos/
+frontend/cypress/downloads/
+.p14-cypress-data/
+p14-cypress-backend.log
+p14-cypress-frontend.log
 coverage/
 .coverage
 

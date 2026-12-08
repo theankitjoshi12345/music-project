@@ -1,10 +1,11 @@
 # Testing Score Companion
 
-Score Companion uses three complementary checks: Django unit/integration tests
-for backend rules, Node tests for frontend logic and rendered components, and a
-Playwright golden-path test against an isolated running application. P12 keeps
-the fast tests deterministic and uses MusicXML for the browser path so the test
-does not depend on Audiveris or production data.
+Score Companion uses Django unit/integration tests, Node tests for frontend
+logic and rendered components, and two browser suites. P12's Playwright golden
+path runs in isolated demo mode. P14's Cypress tests run in isolated local
+account mode and cover the full practice path, account isolation, and a bad
+upload. Both use MusicXML so the shared browser checks are independent of
+Audiveris and production data.
 
 ## Prerequisites
 
@@ -12,6 +13,8 @@ does not depend on Audiveris or production data.
 - Node.js 22 and `npm ci` in `frontend/`.
 - Chromium for the E2E command. Install it once with
   `cd frontend && npx playwright install chromium`.
+- Cypress for the P14 browser suite: `npm ci` in `frontend/`, then
+  `npx cypress install` if package scripts did not download its binary.
 
 Create the virtual environment and development secret before Django commands:
 
@@ -91,6 +94,46 @@ the P12 CI gate because its native recognition dependency is intentionally
 outside the reliable browser regression path. Never point E2E tests at another
 person's library or the public production data store.
 
+## P14 Cypress browser tests
+
+Use a **new isolated** data directory and local-account mode. The Vite origin
+must be trusted by Django for account registration and score changes.
+
+Terminal 1:
+
+```bash
+export P14_CYPRESS_DATA_DIR="$(mktemp -d /tmp/score-companion-p14-cypress.XXXXXX)"
+export DJANGO_SECRET_KEY="$(python3 -c 'import secrets; print(secrets.token_urlsafe(64))')"
+export DJANGO_AUTH_MODE=local
+export DJANGO_CSRF_TRUSTED_ORIGINS=http://127.0.0.1:5173
+export DJANGO_DATA_DIR="$P14_CYPRESS_DATA_DIR"
+backend/.venv/bin/python backend/manage.py migrate --noinput
+backend/.venv/bin/python backend/manage.py runserver 127.0.0.1:8000
+```
+
+Terminal 2:
+
+```bash
+cd frontend
+npm ci
+npx cypress install
+npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
+```
+
+Terminal 3:
+
+```bash
+cd frontend
+CYPRESS_BASE_URL=http://127.0.0.1:5173 env -u ELECTRON_RUN_AS_NODE npm run test:cypress
+```
+
+The `env -u` protects this local host, which exports `ELECTRON_RUN_AS_NODE` and
+would otherwise prevent Cypress's Electron browser from starting. The tests
+register disposable local accounts, use a generated two-measure MusicXML file,
+delete valid uploaded scores, and run only against the isolated local server.
+They do not modify production. After stopping both servers, the temporary data
+directory can be removed when no longer needed.
+
 ## CI mapping
 
 | GitLab job | Local equivalent | Trigger |
@@ -98,9 +141,10 @@ person's library or the public production data store.
 | `backend-tests` | `coverage run backend/manage.py test scoreapi`, then `coverage report/html/xml` | Merge requests and branch pushes |
 | `frontend-tests` | `npm run lint && npm test && npm run test:coverage && npm run build` | Merge requests and branch pushes |
 | `e2e-golden-path` | Start isolated demo Django + Vite, then `npm run test:e2e:golden` | Merge requests and branch pushes |
+| `cypress-e2e` | Start isolated local-account Django + Vite, then `npm run test:cypress` | Merge requests and branch pushes |
 | `firestore-integration` | `python backend/manage.py smoke_firestore` with the emulator variables | Merge requests and branch pushes |
 
-Deployment remains protected-main-only; P12 test jobs run before package and
+Deployment remains protected-main-only; test jobs run before package and
 deployment stages. A failed test or coverage threshold fails its job.
 
 ## Troubleshooting

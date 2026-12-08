@@ -127,6 +127,38 @@ e2e-golden-path:
     paths: [p12-e2e-backend.log, p12-e2e-frontend.log, frontend/test-results/]
     expire_in: 30 days
 
+cypress-e2e:
+  stage: test
+  tags: [node]
+  image: node:22-bookworm
+  script:
+    - apt-get update -qq && apt-get install -y --no-install-recommends curl python3 python3-venv libgtk-3-0 libgbm-dev libnotify-dev libnss3 libxss1 libasound2 libxtst6 xauth xvfb
+    - python3 -m venv /tmp/score-p14-cypress-venv
+    - /tmp/score-p14-cypress-venv/bin/pip install -r backend/requirements-docker.txt
+    - cd frontend && npm ci && npx cypress install && npx cypress verify && cd ..
+    - mkdir -p .p14-cypress-data
+    - export DJANGO_SECRET_KEY="$(python3 -c 'import secrets; print(secrets.token_urlsafe(64))')"
+    - export DJANGO_AUTH_MODE=local DJANGO_CSRF_TRUSTED_ORIGINS=http://127.0.0.1:5173 DJANGO_DATA_DIR="$CI_PROJECT_DIR/.p14-cypress-data"
+    - /tmp/score-p14-cypress-venv/bin/python backend/manage.py migrate --noinput
+    - /tmp/score-p14-cypress-venv/bin/python backend/manage.py runserver 127.0.0.1:8000 > p14-cypress-backend.log 2>&1 &
+    - npm run dev --prefix frontend -- --host 127.0.0.1 --port 5173 --strictPort > p14-cypress-frontend.log 2>&1 &
+    - |
+      for attempt in $(seq 1 30); do
+        if curl --fail --silent http://127.0.0.1:5173/api/session/ > /dev/null; then
+          break
+        fi
+        if [ "$attempt" = 30 ]; then
+          cat p14-cypress-backend.log p14-cypress-frontend.log
+          exit 1
+        fi
+        sleep 1
+      done
+    - cd frontend && CYPRESS_BASE_URL=http://127.0.0.1:5173 env -u ELECTRON_RUN_AS_NODE npm run test:cypress
+  artifacts:
+    when: always
+    paths: [p14-cypress-backend.log, p14-cypress-frontend.log, frontend/cypress/screenshots/]
+    expire_in: 30 days
+
 dependency-security:
   stage: security
   tags: [python]
