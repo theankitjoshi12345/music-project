@@ -54,5 +54,7 @@ run the application locally from `main`, and point to unit and Cypress results.
 
 The practical evidence and reviewer steps for Score Companion are in
 [Reviewer_Run_Guide.md](Reviewer_Run_Guide.md). The team-lead Moodle note and
-Ankit's contribution draft are separate files in this folder so they can be
-reviewed before posting.
+each member's contribution draft are separate files in this folder so they can
+be reviewed before posting. Drafts for Ankit, Logan, Matthew, and Jonathan are
+provided; each person must confirm and edit their own statement before
+submitting it.
